@@ -7,11 +7,24 @@ class AddTaskButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FloatingActionButton(
-      shape: const CircleBorder(),
-      onPressed: onPressed,
-      backgroundColor: Colors.green.withOpacity(0.8),
-      child: const Icon(Icons.add, color: Colors.white),
+    return SizedBox(
+      width: double.infinity,
+      height: 48,
+      child: ElevatedButton.icon(
+        onPressed: onPressed,
+        icon: const Icon(Icons.add, size: 18),
+        label: const Text('Add Task'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF5141BB),
+          foregroundColor: Colors.white,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+        ),
+      ),
     );
   }
 }
+
